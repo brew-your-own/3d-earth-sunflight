@@ -174,22 +174,23 @@
         font: inherit;
       }
       .iata-combo { position: relative; }
+      /* Fixed, placed by JS from the input's rect (positionList in main.ts):
+         the route panel body scrolls (overflow-y: auto), which would clip an
+         absolutely positioned dropdown. */
       .iata-suggest {
         display: none;
-        position: absolute;
-        bottom: 100%;
-        left: 0;
-        margin: 0 0 4px 0;
+        position: fixed;
+        margin: 0;
         padding: 4px 0;
         list-style: none;
         background: #1a1a1a;
         border: 1px solid #555;
         border-radius: 4px;
         min-width: 340px;
-        max-width: calc(100vw - 48px);
+        max-width: calc(100vw - 16px);
         max-height: 240px;
         overflow-y: auto;
-        z-index: 10;
+        z-index: 20;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
       }
       .iata-suggest.open { display: block; }

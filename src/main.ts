@@ -733,7 +733,32 @@ function setupAirportAutocomplete(input: HTMLInputElement, onPicked?: () => void
       list.appendChild(li);
     });
     list.classList.toggle('open', suggestions.length > 0);
+    positionList();
   }
+
+  // The list is position: fixed (the panel body scrolls and would clip it),
+  // so place it next to the input, on whichever side has more room.
+  function positionList() {
+    if (!list.classList.contains('open')) return;
+    const r = input.getBoundingClientRect();
+    const gap = 4, margin = 8;
+    const above = r.top - gap - margin;
+    const below = window.innerHeight - r.bottom - gap - margin;
+    const up = above >= below || above >= 240;
+    list.style.maxHeight = `${Math.max(80, Math.min(240, up ? above : below))}px`;
+    if (up) {
+      list.style.top = '';
+      list.style.bottom = `${window.innerHeight - r.top + gap}px`;
+    } else {
+      list.style.bottom = '';
+      list.style.top = `${r.bottom + gap}px`;
+    }
+    const w = list.offsetWidth;
+    list.style.left = `${Math.max(margin, Math.min(r.left, window.innerWidth - w - margin))}px`;
+  }
+  window.addEventListener('resize', positionList);
+  // Capture: catches the route panel body scrolling under an open list.
+  window.addEventListener('scroll', positionList, true);
 
   function pick(idx: number) {
     if (idx < 0 || idx >= suggestions.length) return;
