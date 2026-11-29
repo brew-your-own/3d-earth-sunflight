@@ -17,6 +17,9 @@ npm test         # vitest unit tests for the pure modules (also gates the Pages 
 
 # GitHub Pages deploys only on a pushed `v*` tag (.github/workflows/deploy.yml),
 # not on pushes to master; the github-pages environment allows `v*` tags + master.
+# To cut a release, type /release [patch|minor|major|vX.Y.Z] [title]
+# (.claude/skills/release/SKILL.md: test → signed commit + tag → package →
+# push → GitHub release with the single-file build → watch the Pages deploy).
 npm run typecheck
 
 # One-off: rebuild src/airports.json from airports/airports.csv.
